@@ -54,13 +54,14 @@ TBD: Detail any portion of the project leveraged from other coursework or using 
 
 # Source Code Organization
 
-TBD: Modify the content below:
+The main project repository for this final project is:
+https://github.com/aaabdelaziz/Yocto_TC_Project
 
-Buildroot or Yocto Repository will be hosted at [TBD]
+The Yocto build configuration and metadata for building the Raspberry Pi 4 image will be stored in this repository (Yocto_TC_Project).
 
-ApplicationX code will be hosted in in a repository at [TBD]
+The temperature monitoring and fan control application code, including the Python Flask web application, will also be stored in this same repository under separate source directories (for example, app/ or src/).
 
-We request X additional repositories for application Y and Z.
+At this time, I do not plan to use any additional repositories for the project. If additional repositories are created (for example, for experiments or separate tools), links to those repositories will be added to this wiki.
 
 # Group Overview
 
