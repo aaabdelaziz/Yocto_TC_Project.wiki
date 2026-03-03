@@ -11,7 +11,8 @@ The target build system for this project is Yocto. Yocto is used to generate a c
 
 # Hardware Platform
 
-TBD: Mention hardware platform you plan to use. Include additional detail about how you plan to support with your build platform, including links to relevant documentation, if not in the list of currently [Supported Hardware](https://github.com/cu-ecen-aeld/aesd-assignments/wiki/Supported-Hardware-Platforms).
+The hardware platform for this project is a Raspberry Pi 4 Model B. This board provides a quad-core ARMv8 CPU, sufficient RAM, and built-in networking, which makes it a good target for running a Yocto-based custom Linux image.
+The Raspberry Pi 4 will be connected to an external temperature sensor and a cooling fan controlled through GPIO pins. The temperature sensor will provide the input data used by the software to decide when to enable or disable the fan.
 
 TBD: Mention the number and type of boards you would like to borrow from the department for your project or if you plan to source the hardware yourself.
 
