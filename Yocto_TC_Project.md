@@ -16,45 +16,7 @@ A high-level view of the system is as follows:
 - Cooling fan connected to a GPIO-controlled driver  
 - User accesses a Flask web interface over the network to view temperature and fan status
 
-## System Architecture Block Diagram
-graph TD
-    %% Hardware Layer
-    subgraph Hardware [Hardware Layer: Raspberry Pi 4]
-        TS[Temperature Sensor]
-        FAN[Cooling Fan]
-    end
-
-    %% Operating System Layer
-    subgraph OS [Yocto-Built Linux OS]
-        K[Linux Kernel / BSP]
-        SYSD[systemd Service Manager]
-        GPIO[libgpiod Interface]
-    end
-
-    %% Application Layer
-    subgraph Apps [User Space Applications]
-        CTRL[Thermal Controller Logic]
-        FLASK[Flask Web Server]
-    end
-
-    %% Interaction Flow
-    TS -- "I2C/GPIO Data" --> K
-    K --> GPIO
-    GPIO <--> CTRL
-    CTRL -- "High/Low Signal" --> FAN
-    
-    SYSD -- "Manages" --> CTRL
-    SYSD -- "Manages" --> FLASK
-    
-    CTRL -- "Shared Status" --> FLASK
-    FLASK -- "HTTP/Network" --> User((Remote User))
-
-    %% Styling
-    style Hardware fill:#f9f9f9,stroke:#333,stroke-width:2px
-    style OS fill:#e1f5fe,stroke:#01579b
-    style Apps fill:#fff3e0,stroke:#e65100
-    style CTRL fill:#fb8c00,color:#fff
-    style FLASK fill:#fb8c00,color:#fff
+![System Architecture](image_0.png)
 
 ## Target build system selected
 
