@@ -16,6 +16,30 @@ A high-level view of the system is as follows:
 - Cooling fan connected to a GPIO-controlled driver  
 - User accesses a Flask web interface over the network to view temperature and fan status
 
+graph TD
+    subgraph Input_Layer [User Configuration & Metadata]
+        A[Local Metadata / Layers] --> D[BitBake Build Engine]
+        B[Recipe Files .bb] --> D
+        C[Source Code / Git / SVN] --> D
+    end
+
+    subgraph Build_Engine [The Poky / OE Core Process]
+        D --> E[Fetch & Patch]
+        E --> F[Compile & Stage]
+        F --> G[Package Split]
+    end
+
+    subgraph Output_Artifacts [Generated Outputs]
+        G --> H[Cross-Compilation Toolchain]
+        G --> I[Custom Linux Image]
+        G --> J[SDK for Application Dev]
+    end
+
+    style D fill:#f96,stroke:#333,stroke-width:2px
+    style H fill:#bbf,stroke:#333,stroke-width:2px
+    style J fill:#bbf,stroke:#333,stroke-width:2px
+
+
 A more detailed block diagram may be added later as the hardware and software interfaces are finalized.
 
 ## Target build system selected
