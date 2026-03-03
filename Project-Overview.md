@@ -1,4 +1,3 @@
-# Project Overview 
 
 ## Project goals and motivation
 
