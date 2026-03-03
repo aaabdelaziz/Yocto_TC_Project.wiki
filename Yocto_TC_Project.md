@@ -16,8 +16,37 @@ A high-level view of the system is as follows:
 - Cooling fan connected to a GPIO-controlled driver  
 - User accesses a Flask web interface over the network to view temperature and fan status
 
+## System Architecture Block Diagram
 
-A more detailed block diagram may be added later as the hardware and software interfaces are finalized.
+```mermaid
+graph TD
+    %% Node Definitions
+    subgraph Hardware_Layer [Hardware Layer]
+        A[Temperature Sensor] -- I2C/GPIO Data --> B
+        B[Raspberry Pi 4 Model B] -- GPIO Signal --> C[Cooling Fan]
+    end
+
+    subgraph OS_Layer [Yocto-Based Linux OS]
+        D[Linux Kernel / BSP] --> E[systemd Service Manager]
+        E --> F[libgpiod / GPIO Interface]
+    end
+
+    subgraph Application_Layer [User Space Applications]
+        G[Thermal Controller Logic] -- Polling --> A
+        G -- Logic Decision --> F
+        G -- Status Updates --> H[Flask Web Server]
+        H -- Port 5000 --> I[Remote User Browser]
+    end
+
+    %% Connectivity
+    B --- D
+    F --- C
+
+    %% Styling
+    style B fill:#f96,stroke:#333,stroke-width:2px
+    style G fill:#bbf,stroke:#333,stroke-width:2px
+    style H fill:#bbf,stroke:#333,stroke-width:2px
+    style I fill:#dfd,stroke:#333,stroke-dasharray: 5 5
 
 graph TD
     %% Define Styles
