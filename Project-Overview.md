@@ -1,9 +1,14 @@
 
-TBD: Fill in all sections below, Writing "N/A" if a section is not applicable to your project.
-
 # Overview
 
-TBD: Add your project overview, including goals and motivation. Include at least one block diagram showing all hardware components and interactions.
+## System diagram
+
+Below is a simple high-level block diagram of the system:
+
+- Raspberry Pi 4 running a Yocto-based Linux image  
+- Temperature sensor connected to the Raspberry Pi 4 (e.g., over GPIO/I2C)  
+- Fan connected to a GPIO-controlled driver  
+- User accesses a Flask web interface over the network to view temperature and fan state
 
 # Target Build System
 
@@ -68,8 +73,7 @@ At this time, I do not plan to use any additional repositories for the project. 
 TBD: Fill in this section for group projects, delete it for individual projects
 
 ## Team project members:
-
-TBD: list members. List high level role in the project for each member
+Ahmed Abdelaziz  | System designer
 
 # Schedule Page
 [[Schedule]]
