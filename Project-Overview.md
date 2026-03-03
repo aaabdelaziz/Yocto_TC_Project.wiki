@@ -15,7 +15,7 @@ A high-level view of the system is as follows:
 - Cooling fan connected to a GPIO-controlled driver  
 - User accesses a Flask web interface over the network to view temperature and fan status
 
-![System Architecture Diagram](Docs/images/system_arc.jpg)
+![System Architecture Diagram](Docs/imags/system_arc.jpg)
 
 ## Target build system selected
 
