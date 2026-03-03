@@ -16,7 +16,11 @@ The Raspberry Pi 4 will be connected to an external temperature sensor and a coo
 
 # Open Source Projects Used
 
-TBD: Mention any open source project content you intend to use with the project, beyond the base platform buildroot/yocto packages already used in assignments.
+The project intends to use the open source Python web framework Flask to provide a simple web interface for monitoring the current temperature and fan state over the network. Flask will run as a service on the Raspberry Pi 4 and expose HTTP endpoints for reading sensor data and viewing basic status information. 
+
+Flask project reference: https://flask.palletsprojects.com/
+
+In addition to Flask, the project will rely on the standard Yocto layers and packages required to build a minimal Linux image for the Raspberry Pi 4. If any additional open source GPIO access libraries or web-related packages are added during implementation, they will be documented in this wiki.
 
 # Previously Discussed Content
 
