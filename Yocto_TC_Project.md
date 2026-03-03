@@ -2,7 +2,8 @@
 
 ## Project goals and motivation
 
-The goal of this project is to implement an embedded thermal management system running on a Raspberry Pi 4. The system will periodically read temperature data from a hardware temperature sensor and automatically control a cooling fan based on configurable temperature thresholds. This provides a simple but realistic example of how Linux-based embedded systems can monitor hardware conditions and react in real time to protect the system or improve user comfort.
+The goal of this project is to implement an embedded thermal management system running on a Raspberry Pi 4.
+The system will periodically read temperature data from a hardware temperature sensor and automatically control a cooling fan based on configurable temperature thresholds. This provides a simple but realistic example of how Linux-based embedded systems can monitor hardware conditions and react in real time to protect the system or improve user comfort.
 
 In addition to basic fan control, the project will also expose temperature readings and fan state through a simple network interface using a Flask-based web application. This demonstrates how embedded Linux devices can integrate sensing, control, and networking features in a single system image built with Yocto.
 
