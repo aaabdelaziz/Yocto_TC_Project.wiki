@@ -17,71 +17,44 @@ A high-level view of the system is as follows:
 - User accesses a Flask web interface over the network to view temperature and fan status
 
 ## System Architecture Block Diagram
-
-```mermaid
 graph TD
-    %% Node Definitions
-    subgraph Hardware_Layer [Hardware Layer]
-        A[Temperature Sensor] -- I2C/GPIO Data --> B
-        B[Raspberry Pi 4 Model B] -- GPIO Signal --> C[Cooling Fan]
+    %% Hardware Layer
+    subgraph Hardware [Hardware Layer: Raspberry Pi 4]
+        TS[Temperature Sensor]
+        FAN[Cooling Fan]
     end
 
-    subgraph OS_Layer [Yocto-Based Linux OS]
-        D[Linux Kernel / BSP] --> E[systemd Service Manager]
-        E --> F[libgpiod / GPIO Interface]
+    %% Operating System Layer
+    subgraph OS [Yocto-Built Linux OS]
+        K[Linux Kernel / BSP]
+        SYSD[systemd Service Manager]
+        GPIO[libgpiod Interface]
     end
 
-    subgraph Application_Layer [User Space Applications]
-        G[Thermal Controller Logic] -- Polling --> A
-        G -- Logic Decision --> F
-        G -- Status Updates --> H[Flask Web Server]
-        H -- Port 5000 --> I[Remote User Browser]
+    %% Application Layer
+    subgraph Apps [User Space Applications]
+        CTRL[Thermal Controller Logic]
+        FLASK[Flask Web Server]
     end
 
-    %% Connectivity
-    B --- D
-    F --- C
+    %% Interaction Flow
+    TS -- "I2C/GPIO Data" --> K
+    K --> GPIO
+    GPIO <--> CTRL
+    CTRL -- "High/Low Signal" --> FAN
+    
+    SYSD -- "Manages" --> CTRL
+    SYSD -- "Manages" --> FLASK
+    
+    CTRL -- "Shared Status" --> FLASK
+    FLASK -- "HTTP/Network" --> User((Remote User))
 
     %% Styling
-    style B fill:#f96,stroke:#333,stroke-width:2px
-    style G fill:#bbf,stroke:#333,stroke-width:2px
-    style H fill:#bbf,stroke:#333,stroke-width:2px
-    style I fill:#dfd,stroke:#333,stroke-dasharray: 5 5
-
-graph TD
-    %% Define Styles
-    classDef hardware fill:#e1f5fe,stroke:#01579b,stroke-width:2px;
-    classDef os fill:#fff3e0,stroke:#e65100,stroke-width:2px;
-    classDef apps fill:#f1f8e9,stroke:#33691e,stroke-width:2px;
-    classDef network fill:#f3e5f5,stroke:#4a148c,stroke-width:2px;
-
-    subgraph Hardware_Layer [Hardware Layer]
-        A[Temp Sensor] -- I2C/GPIO --> B[Raspberry Pi 4]
-        B -- GPIO Out --> C[Cooling Fan]
-    end
-
-    subgraph Yocto_OS [Yocto-Based Linux OS]
-        B --> D[Kernel / BSP Layer]
-        D --> E[systemd Services]
-    end
-
-    subgraph App_Layer [User Space Applications]
-        E --> F[Thermal Controller Logic]
-        E --> G[Flask Web Server]
-        F -- Reads Data --> A
-        F -- Toggles Pin --> C
-        G -- Reads Status --> F
-    end
-
-    subgraph Access [Network Interface]
-        H[Remote User Browser] -- HTTP Request --> G
-    end
-
-    %% Apply Styles
-    class A,B,C hardware;
-    class D,E os;
-    class F,G apps;
-    class H network;
+    style Hardware fill:#f9f9f9,stroke:#333,stroke-width:2px
+    style OS fill:#e1f5fe,stroke:#01579b
+    style Apps fill:#fff3e0,stroke:#e65100
+    style CTRL fill:#fb8c00,color:#fff
+    style FLASK fill:#fb8c00,color:#fff
 
 ## Target build system selected
 
