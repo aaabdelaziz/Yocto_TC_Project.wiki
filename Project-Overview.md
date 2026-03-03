@@ -68,7 +68,10 @@ The temperature monitoring and fan control application code, including the Pytho
 
 At this time, I do not plan to use any additional repositories for the project. If additional repositories are created (for example, for experiments or separate tools), links to those repositories will be added to this wiki.
 
-## Team project members:
+# Group members and roles
+This project is an individual project. All Yocto configuration, application development, and testing will be performed by (Ahmed Abdelaziz).
+
+## project members roles:
 Ahmed Abdelaziz  | System designer
 
 # Schedule Page
