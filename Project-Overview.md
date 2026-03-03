@@ -1,6 +1,10 @@
 
 # Overview
 
+# Target Build System
+
+The target build system for this project is Yocto. Yocto will be used to generate a custom Linux image for the Raspberry Pi 4, including the packages and services required for the temperature monitoring and fan control application.
+
 ## System diagram
 
 Below is a simple high-level block diagram of the system:
@@ -9,10 +13,6 @@ Below is a simple high-level block diagram of the system:
 - Temperature sensor connected to the Raspberry Pi 4 (e.g., over GPIO/I2C)  
 - Fan connected to a GPIO-controlled driver  
 - User accesses a Flask web interface over the network to view temperature and fan state
-
-# Target Build System
-
-The target build system for this project is Yocto. Yocto will be used to generate a custom Linux image for the Raspberry Pi 4, including the packages and services required for the temperature monitoring and fan control application.
 
 # Hardware Platform
 
@@ -67,10 +67,6 @@ The Yocto build configuration and metadata for building the Raspberry Pi 4 image
 The temperature monitoring and fan control application code, including the Python Flask web application, will also be stored in this same repository under separate source directories (for example, app/ or src/).
 
 At this time, I do not plan to use any additional repositories for the project. If additional repositories are created (for example, for experiments or separate tools), links to those repositories will be added to this wiki.
-
-# Group Overview
-
-TBD: Fill in this section for group projects, delete it for individual projects
 
 ## Team project members:
 Ahmed Abdelaziz  | System designer
