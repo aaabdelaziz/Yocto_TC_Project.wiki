@@ -14,8 +14,6 @@ The target build system for this project is Yocto. Yocto is used to generate a c
 The hardware platform for this project is a Raspberry Pi 4 Model B. This board provides a quad-core ARMv8 CPU, sufficient RAM, and built-in networking, which makes it a good target for running a Yocto-based custom Linux image.
 The Raspberry Pi 4 will be connected to an external temperature sensor and a cooling fan controlled through GPIO pins. The temperature sensor will provide the input data used by the software to decide when to enable or disable the fan.
 
-TBD: Mention the number and type of boards you would like to borrow from the department for your project or if you plan to source the hardware yourself.
-
 # Open Source Projects Used
 
 TBD: Mention any open source project content you intend to use with the project, beyond the base platform buildroot/yocto packages already used in assignments.
