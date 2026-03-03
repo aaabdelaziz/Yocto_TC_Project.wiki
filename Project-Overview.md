@@ -7,7 +7,7 @@ TBD: Add your project overview, including goals and motivation. Include at least
 
 # Target Build System
 
-The target build system for this project is Yocto. Yocto is used to generate a custom Linux image for the Raspberry Pi 4, including the packages and services required for the temperature monitoring and fan control application.
+The target build system for this project is Yocto. Yocto will be used to generate a custom Linux image for the Raspberry Pi 4, including the packages and services required for the temperature monitoring and fan control application.
 
 # Hardware Platform
 
