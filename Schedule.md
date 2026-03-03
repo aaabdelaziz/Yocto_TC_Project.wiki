@@ -1,5 +1,10 @@
 
-This page tracks the sprints, tasks, and issues for the Yocto_TC_Project final project.
+## Project board
+
+A GitHub Projects board is used to track tasks, issues and sprints for this project:
+
+Project board: https://github.com/users/aaabdelaziz/projects/13
+
 
 ## Top-level schedule table
 
