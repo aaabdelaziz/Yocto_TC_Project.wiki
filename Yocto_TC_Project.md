@@ -16,31 +16,43 @@ A high-level view of the system is as follows:
 - Cooling fan connected to a GPIO-controlled driver  
 - User accesses a Flask web interface over the network to view temperature and fan status
 
-graph TD
-    subgraph Input_Layer [User Configuration & Metadata]
-        A[Local Metadata / Layers] --> D[BitBake Build Engine]
-        B[Recipe Files .bb] --> D
-        C[Source Code / Git / SVN] --> D
-    end
-
-    subgraph Build_Engine [The Poky / OE Core Process]
-        D --> E[Fetch & Patch]
-        E --> F[Compile & Stage]
-        F --> G[Package Split]
-    end
-
-    subgraph Output_Artifacts [Generated Outputs]
-        G --> H[Cross-Compilation Toolchain]
-        G --> I[Custom Linux Image]
-        G --> J[SDK for Application Dev]
-    end
-
-    style D fill:#f96,stroke:#333,stroke-width:2px
-    style H fill:#bbf,stroke:#333,stroke-width:2px
-    style J fill:#bbf,stroke:#333,stroke-width:2px
-
 
 A more detailed block diagram may be added later as the hardware and software interfaces are finalized.
+
+graph TD
+    %% Define Styles
+    classDef hardware fill:#e1f5fe,stroke:#01579b,stroke-width:2px;
+    classDef os fill:#fff3e0,stroke:#e65100,stroke-width:2px;
+    classDef apps fill:#f1f8e9,stroke:#33691e,stroke-width:2px;
+    classDef network fill:#f3e5f5,stroke:#4a148c,stroke-width:2px;
+
+    subgraph Hardware_Layer [Hardware Layer]
+        A[Temp Sensor] -- I2C/GPIO --> B[Raspberry Pi 4]
+        B -- GPIO Out --> C[Cooling Fan]
+    end
+
+    subgraph Yocto_OS [Yocto-Based Linux OS]
+        B --> D[Kernel / BSP Layer]
+        D --> E[systemd Services]
+    end
+
+    subgraph App_Layer [User Space Applications]
+        E --> F[Thermal Controller Logic]
+        E --> G[Flask Web Server]
+        F -- Reads Data --> A
+        F -- Toggles Pin --> C
+        G -- Reads Status --> F
+    end
+
+    subgraph Access [Network Interface]
+        H[Remote User Browser] -- HTTP Request --> G
+    end
+
+    %% Apply Styles
+    class A,B,C hardware;
+    class D,E os;
+    class F,G apps;
+    class H network;
 
 ## Target build system selected
 
