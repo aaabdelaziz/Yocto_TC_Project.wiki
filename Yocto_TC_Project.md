@@ -1,4 +1,4 @@
-# Project Overview – Yocto_TC_Project
+# Project Overview 
 
 ## Project goals and motivation
 
