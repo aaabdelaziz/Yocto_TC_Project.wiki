@@ -72,6 +72,10 @@ The main project repository for this final project is:
 
 This project is an **individual project**. All Yocto configuration, application development, and testing will be performed by a single student (Ahmed Abdelaziz).
 
+## Project board
+
+https://github.com/users/aaabdelaziz/projects/13
+
 ## Link to shared schedule page
 
 Schedule page: [[Schedule]]
