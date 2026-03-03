@@ -24,7 +24,19 @@ In addition to Flask, the project will rely on the standard Yocto layers and pac
 
 # Previously Discussed Content
 
-TBD: Mention any content covered in previous assignments, lectures, or book sections you plan to use with the project as a basis. For instance, if you plan to use the aesdsocket or aesdchar componets either partially or completely.
+This project will make use of several topics that were previously discussed in the course:
+
+
+Embedded Linux build systems (Yocto): Yocto will be used to build a custom Linux image for the Raspberry Pi 4, including the packages and configuration needed for the temperature monitoring and fan control application.
+
+
+Linux services and startup: The temperature monitoring and fan control logic, as well as the Flask web server, will be integrated as systemd services so that they can be started automatically at boot and managed like other system services.
+
+
+Linux networking: The project will use basic Linux networking concepts to allow remote access to the Raspberry Pi 4 over the network, exposing temperature and fan status through the Flask web interface.
+
+
+General Linux user-space development: The application will run in user space on top of the custom image, using standard Linux tools and libraries introduced in the course.
 
 # New Content
 
