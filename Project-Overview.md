@@ -40,7 +40,13 @@ General Linux user-space development: The application will run in user space on 
 
 # New Content
 
-TBD: Mention the new content you plan to cover with your assignment, separating between items we've discussed in class already but not included in previous assignments and items we have not yet discussed in class.
+This project will also include some new content that has not been fully covered in the course materials:
+
+Python Flask web development: I will use the Flask framework to implement a simple web application that exposes HTTP endpoints and HTML pages for viewing temperature data and fan status. This requires learning the basics of Flask routing, templates, and running a web server on an embedded Linux device.
+
+Raspberry Pi GPIO control from user space: The project will require controlling GPIO pins on the Raspberry Pi 4 to switch the cooling fan on and off. I will explore user-space GPIO control options (for example, using Python libraries or sysfs/libgpiod interfaces) and integrate them with the temperature monitoring logic.
+
+Any additional topics or libraries that are introduced during implementation will be documented in the project wiki as the project evolves.
 
 # Shared Material
 
