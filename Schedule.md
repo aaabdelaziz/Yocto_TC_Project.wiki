@@ -4,12 +4,14 @@ This page tracks the sprints, tasks, and issues for the Yocto_TC_Project final p
 
 ## Top-level schedule table
 
-| Task                                   | Owner   | Sprint | Issue link | Status      |
-|----------------------------------------|---------|--------|------------|------------|
-| Set up Yocto build environment         | Ahmed   | 1      | (TBD)      | Planned    |
-| Create basic Yocto image for RPi4      | Ahmed   | 1      | (TBD)      | Planned    |
-| Implement basic temperature reader app | Ahmed   | 1      | (TBD)      | Planned    |
-| Draft Flask web interface skeleton     | Ahmed   | 1      | (TBD)      | Planned    |
+
+| Task                                   | Owner   | Sprint | Issue link      | Status   |
+|----------------------------------------|---------|--------|-----------------|----------|
+| Set up Yocto build environment         | Ahmed   | 1      | #1              | Planned  |
+| Create minimal Yocto image for RPi4    | Ahmed   | 1      | #2              | Planned  |
+| Implement basic temperature monitoring application | Ahmed | 2 | #3         | Planned  |
+| Draft Flask web interface skeleton     | Ahmed   | 3      | (TBD)           | Planned    |
+
 
 ## Sprint 1 focus
 
