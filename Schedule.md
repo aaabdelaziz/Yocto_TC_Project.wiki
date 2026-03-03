@@ -1,4 +1,4 @@
-# Schedule
+# Overview
 
 This page tracks the sprints, tasks, and issues for the Yocto_TC_Project final project.
 
