@@ -11,8 +11,8 @@ Project board: https://github.com/users/aaabdelaziz/projects/13
 
 | Task                                   | Owner   | Sprint | Issue link      | Status   |
 |----------------------------------------|---------|--------|-----------------|----------|
-| Set up Yocto build environment         | Ahmed   | 1      | #1              | Planned  |
-| Create minimal Yocto image for RPi4    | Ahmed   | 1      | #2              | Planned  |
+| Set up Yocto build environment         | Ahmed   | 1      | #1              | Ready  |
+| Create minimal Yocto image for RPi4    | Ahmed   | 1      | #2              | Ready  |
 | Implement basic temperature monitoring application | Ahmed | 2 | #3         | Planned  |
 | Draft Flask web interface skeleton     | Ahmed   | 3      | #4          | Planned    |
 
